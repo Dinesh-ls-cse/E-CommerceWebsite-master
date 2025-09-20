@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Accessories Store</title>
+    <link rel='stylesheet' href='styles.css'>
+</head>
+<body>
+    <header>
+        <h1><b>SHOP</b>LANE</h1>
+        <div class="nav-bar">
+          <a href="index.html">Home</a>
+          <a href="first.html">Accessories</a>
+          <a href="second.html">Clothing</a>
+          <a href="contact.html">Contact</a>
+      </div>
+      <style>
+           .nav-bar {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        .nav-bar a:hover {
+            background: white;
+            color: #ff4d4d;
+        }
+      </style>
+      <i class="fas fa-bars menu-btn" onclick="toggleMenu()"></i>
+        <div class='cart'>
+            <span id='cart-count'>0</span> Items in Cart
+        </div>
+    </header><br>
+    <br>
+<br>
+<hr>
+    <center style="text-decoration: wavy; text-emphasis: none; text-emphasis-color: orange; font-weight: bold; font-size: 24px; color: #00698f; background: linear-gradient(to bottom, #f7f7f7, #e7e7e7); padding: 10px; border-radius: 10px;">FOR LAPTOPS SESSION</center>
+
+    <br>
+    <br>
+    <hr>
+    <main>
+        <section class='products'>
+            <div class='product-card'>
+                <img src='img/l1.jpeg' alt='Shirt'>
+                <h2> Lenovo</h2>
+                <p style="
+  animation: priceAnimation 2s ease-in-out infinite;
+  font-size: 24px;
+  font-weight: bold;
+  color: #00698f;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+">
+  Price: ₹59820
+</p>
+
+<style>
+  @keyframes priceAnimation {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: "Processor": "10th Gen Intel Core i5",
+                    "Memory": "8GB/16GB DDR4 RAM",
+                    "Storage": "512GB/1TB SSD",
+                    "Display": "14-inch Full HD (1920x1080) IPS Display"
+                                     .</p>
+                <form action="cart.php" method="POST">
+                  <button type="submit" name="action" value="add" class="add-to-cart" data-price="59820">Add to Cart</button>
+                  <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="59820">Delete</button>
+                  <input type="hidden" name="item_name" value="Lenovo">
+                  <input type="hidden" name="price" value="59820">
+              </form>
+                <style>
+              button.delete-from-cart {
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #dc3545;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+button.delete-from-cart:hover {
+    background-color: #c82333;
+}
+
+                </style>
+            </div>
+            <div class='product-card'>
+                <img src='img/l2.jpeg' alt='Jeans'>
+                <h2> Acer</h2>
+                <p style="
+                animation: priceAnimation 2s ease-in-out infinite;
+                font-size: 24px;
+                font-weight: bold;
+                color: #00698f;
+                text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+              ">
+                Price: ₹ 45520
+              </p>
+              
+              <style>
+                @keyframes priceAnimation {
+                  0% {
+                    transform: scale(1);
+                    opacity: 1;
+                  }
+                  50% {
+                    transform: scale(1.2);
+                    opacity: 0.5;
+                  }
+                  100% {
+                    transform: scale(1);
+                    opacity: 1;
+                  }
+                }
+              </style>
+              
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: "Processor": "10th Gen Intel Core i5",
+                    "Memory": "8GB/16GB DDR4 RAM",
+                    "Storage": "512GB/1TB SSD",
+                    "Display": "15.6-inch Full HD (1920x1080) IPS Display"
+                  .
+                </p>
+                <form action="cart.php" method="POST">
+                  <button type="submit" name="action" value="add" class="add-to-cart" data-price="45520">Add to Cart</button>
+                  <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="45520">Delete</button>
+                  <input type="hidden" name="item_name" value="Acer">
+                  <input type="hidden" name="price" value="45520">
+              </form>
+                <style>
+              button.delete-from-cart {
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #dc3545;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+button.delete-from-cart:hover {
+    background-color: #c82333;
+}
+
+                </style>
+            </div>
+            <div class='product-card'>
+                <img src='img/l3.jpeg' alt='Jacket'>
+                <h2>HP</h2>
+                <p style="
+                animation: priceAnimation 2s ease-in-out infinite;
+                font-size: 24px;
+                font-weight: bold;
+                color: #00698f;
+                text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+              ">
+                Price: ₹ 32999
+              </p>
+              
+              <style>
+                @keyframes priceAnimation {
+                  0% {
+                    transform: scale(1);
+                    opacity: 1;
+                  }
+                  50% {
+                    transform: scale(1.2);
+                    opacity: 0.5;
+                  }
+                  100% {
+                    transform: scale(1);
+                    opacity: 1;
+                  }
+                }
+              </style>
+
+</p>
+
+<style>
+  @keyframes priceAnimation {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: "Processor": "11th Gen Intel Core i5",
+                    "Memory": "8GB/16GB DDR4 RAM",
+                    "Storage": "512GB/1TB SSD",
+                    "Display": "14-inch/15.6-inch Full HD (1920x1080) IPS Display"
+                  .
+                </p>
+                <form action="cart.php" method="POST">
+                  <button type="submit" name="action" value="add" class="add-to-cart" data-price="32999">Add to Cart</button>
+                  <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="32999">Delete</button>
+                  <input type="hidden" name="item_name" value="HP">
+                  <input type="hidden" name="price" value="32999">
+              </form>
+              
+                <style>
+              button.delete-from-cart {
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #dc3545;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+button.delete-from-cart:hover {
+    background-color: #c82333;
+}
+
+                </style>
+            </div>
+        </section><br>
+        <br>
+        <br>
+<br>
+<hr>
+
+        <center style="text-decoration: wavy; text-emphasis: none; text-emphasis-color: orange; font-weight: bold; font-size: 24px; color: #00698f; background: linear-gradient(to bottom, #f7f7f7, #e7e7e7); padding: 10px; border-radius: 10px;">FOR HEADPHONES SESSION</center>
+        <br>
+        <br>
+        <hr>
+  <section class='products'>
+    <div class='product-card'>
+        <img src='img/hh1.jpeg' alt='Shirt'>
+        <h2>Defy Gravity - Z</h2>
+        <p style="
+        animation: priceAnimation 2s ease-in-out infinite;
+        font-size: 24px;
+        font-weight: bold;
+        color: #00698f;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      ">
+        Price: ₹ 1199
+      </p>
+      
+      <style>
+        @keyframes priceAnimation {
+          0% {
+            transform: scale(1);
+            opacity: 1;
+          }
+          50% {
+            transform: scale(1.2);
+            opacity: 0.5;
+          }
+          100% {
+            transform: scale(1);
+            opacity: 1;
+          }
+        }
+      </style>
+      
+        <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description:"Playback Time": "Up to 5 hours",
+            "Charging Case": "Up to 20 hours battery life",
+            "Drivers": "6mm Dynamic Drivers",
+            "Water Resistance": "IPX4 Sweat and Water Resistance"
+          .
+        </p>
+        <form action="cart.php" method="POST">
+          <button type="submit" name="action" value="add" class="add-to-cart" data-price="1199">Add to Cart</button>
+          <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="1199">Delete</button>
+          <input type="hidden" name="item_name" value="Defy Gravity-Z">
+          <input type="hidden" name="price" value="1199">
+      </form>
+        <style>
+      button.delete-from-cart {
+color: white;
+padding: 10px 15px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+background-color: #dc3545;
+transition: background-color 0.3s ease;
+margin-top: 10px;
+}
+
+button.delete-from-cart:hover {
+background-color: #c82333;
+}
+
+        </style>
+    </div>
+    <div class='product-card'>
+        <img src='img/hh2.jpeg' alt='Jeans'>
+        <h2>Boat Neckband</h2>
+        <p style="
+        animation: priceAnimation 2s ease-in-out infinite;
+        font-size: 24px;
+        font-weight: bold;
+        color: #00698f;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      ">
+        Price: ₹ 999
+      </p>
+      
+      <style>
+        @keyframes priceAnimation {
+          0% {
+            transform: scale(1);
+            opacity: 1;
+          }
+          50% {
+            transform: scale(1.2);
+            opacity: 0.5;
+          }
+          100% {
+            transform: scale(1);
+            opacity: 1;
+          }
+        }
+      </style>
+      
+        <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description:"Playback Time": "Up to 10 hours",
+            "Drivers": "10mm Dynamic Drivers",
+            "Water Resistance": "IPX5 Sweat and Water Resistance",
+            "Quick Charge": "10 minutes charge for 10 hours playback"
+          .</p>
+        
+        <form action="cart.php" method="POST">
+          <button type="submit" name="action" value="add" class="add-to-cart" data-price="999">Add to Cart</button>
+          <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="999">Delete</button>
+          <input type="hidden" name="item_name" value="Boat Neckband">
+          <input type="hidden" name="price" value="999">
+      </form>
+        <style>
+      button.delete-from-cart {
+color: white;
+padding: 10px 15px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+background-color: #dc3545;
+transition: background-color 0.3s ease;
+margin-top: 10px;
+}
+
+button.delete-from-cart:hover {
+background-color: #c82333;
+}
+
+        </style>
+    </div>
+    <div class='product-card'>
+        <img src='img/hh3.jpeg' alt='Jacket'>
+        <h2>Zebronics Boom</h2>
+        <p style="
+  animation: priceAnimation 2s ease-in-out infinite;
+  font-size: 24px;
+  font-weight: bold;
+  color: #00698f;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+">
+  Price: ₹ 820
+</p>
+
+<style>
+  @keyframes priceAnimation {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+
+        <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: "Playback Time": "Up to 15 hours",
+            "Drivers": "40mm Dynamic Drivers",
+            "Noise Cancellation": "Active Noise Cancellation",
+            "Foldable Design": "Foldable and Portable Design"
+          .</p>
+        
+        <form action="cart.php" method="POST">
+          <button type="submit" name="action" value="add" class="add-to-cart" data-price="820">Add to Cart</button>
+          <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="820">Delete</button>
+          <input type="hidden" name="item_name" value="Zebronics Boom">
+          <input type="hidden" name="price" value="820">
+      </form>
+        <style>
+      button.delete-from-cart {
+color: white;
+padding: 10px 15px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+background-color: #dc3545;
+transition: background-color 0.3s ease;
+margin-top: 10px;
+}
+
+button.delete-from-cart:hover {
+background-color: #c82333;
+}
+
+        </style>
+    </div>
+    <div class='product-card'>
+        <img src='img/hh4.jpeg' alt='Jacket'>
+        <h2>Boult Audio</h2>
+        <p style="
+        animation: priceAnimation 2s ease-in-out infinite;
+        font-size: 24px;
+        font-weight: bold;
+        color: #00698f;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      ">
+        Price: ₹ 599
+      </p>
+      
+      <style>
+        @keyframes priceAnimation {
+          0% {
+            transform: scale(1);
+            opacity: 1;
+          }
+          50% {
+            transform: scale(1.2);
+            opacity: 0.5;
+          }
+          100% {
+            transform: scale(1);
+            opacity: 1;
+          }
+        }
+      </style>
+      
+        <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: "Playback Time": "Up to 15 hours",
+            "Drivers": "40mm Dynamic Drivers",
+            "Water Resistance": "IPX4 Sweat and Water Resistance",
+            "Mic": "Dual Mic with Noise Cancellation"
+          .</p>
+        
+        <form action="cart.php" method="POST">
+          <button type="submit" name="action" value="add" class="add-to-cart" data-price="599">Add to Cart</button>
+          <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="599">Delete</button>
+          <input type="hidden" name="item_name" value="Boult Audio">
+          <input type="hidden" name="price" value="599">
+      </form>
+        <style>
+      button.delete-from-cart {
+color: white;
+padding: 10px 15px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+background-color: #dc3545;
+transition: background-color 0.3s ease;
+margin-top: 10px;
+}
+
+button.delete-from-cart:hover {
+background-color: #c82333;
+}
+
+        </style>
+    </div>
+    
+</section>
+<br>
+<br>
+<hr>
+<center style="text-decoration: wavy; text-emphasis: none; text-emphasis-color: orange; font-weight: bold; font-size: 24px; color: #00698f; background: linear-gradient(to bottom, #f7f7f7, #e7e7e7); padding: 10px; border-radius: 10px;">FOR WATCHES MEN & WOMEN SESSION</center>
+<br>
+<br>
+<hr>
+<section class='products'>
+  <div class='product-card'>
+      <img src='img/ww1.jpeg' alt='Shirt'>
+      <h2>Men's Edition</h2>
+    </h2>
+    <p style="
+  animation: priceAnimation 2s ease-in-out infinite;
+  font-size: 24px;
+  font-weight: bold;
+  color: #00698f;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+">
+  Price: ₹ 1220
+</p>
+
+<style>
+  @keyframes priceAnimation {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+
+      <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">"Movement": "Quartz Movement",
+        "Water Resistance": "Up to 50m Water Resistance",
+        "Case Material": "Stainless Steel Case",
+        "Strap Material": "Leather Strap"
+      
+      </p>
+      <form action="cart.php" method="POST">
+        <button type="submit" name="action" value="add" class="add-to-cart" data-price="1220">Add to Cart</button>
+        <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="1220">Delete</button>
+        <input type="hidden" name="item_name" value="Mens Edition">
+        <input type="hidden" name="price" value="1220">
+    </form>
+      <style>
+    button.delete-from-cart {
+color: white;
+padding: 10px 15px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+background-color: #dc3545;
+transition: background-color 0.3s ease;
+margin-top: 10px;
+}
+
+button.delete-from-cart:hover {
+background-color: #c82333;
+}
+
+      </style>
+  </div>
+  <div class='product-card'>
+      <img src='img/ww2.jpeg' alt='Jeans'>
+      <h2>Men's Stylish
+    </h2>
+    <p style="
+    animation: priceAnimation 2s ease-in-out infinite;
+    font-size: 24px;
+    font-weight: bold;
+    color: #00698f;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  ">
+    Price: ₹ 2520
+  </p>
+  
+  <style>
+    @keyframes priceAnimation {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 0.5;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+  
+      <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description:  "Display": "Analog Display",
+        "Case Size": "42mm Case Size",
+        "Strap Color": "Brown Leather Strap",
+        "Additional Features": "Date and Day Display"
+      
+    </p>
+      <form action="cart.php" method="POST">
+        <button type="submit" name="action" value="add" class="add-to-cart" data-price="2520">Add to Cart</button>
+        <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="2520">Delete</button>
+        <input type="hidden" name="item_name" value="Mens Stylish">
+        <input type="hidden" name="price" value="2520">
+    </form>
+      <style>
+    button.delete-from-cart {
+color: white;
+padding: 10px 15px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+background-color: #dc3545;
+transition: background-color 0.3s ease;
+margin-top: 10px;
+}
+
+button.delete-from-cart:hover {
+background-color: #c82333;
+}
+
+      </style>
+  </div>
+  <div class='product-card'>
+      <img src='img/ww3.jpeg' alt='Jacket'>
+      <h2>Lady's Tail
+    </h2>
+    <p style="
+    animation: priceAnimation 2s ease-in-out infinite;
+    font-size: 24px;
+    font-weight: bold;
+    color: #00698f;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  ">
+    Price: ₹ 888
+  </p>
+  
+  <style>
+    @keyframes priceAnimation {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 0.5;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+  
+      <p  style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: "Display": "Analog Display",
+        "Case Size": "28mm Case Size",
+        "Strap Material": "Stainless Steel Band",
+        "Additional Features": "Date Display and Water Resistance"
+      .</p>
+      
+      <form action="cart.php" method="POST">
+        <button type="submit" name="action" value="add" class="add-to-cart" data-price="888">Add to Cart</button>
+        <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="888">Delete</button>
+        <input type="hidden" name="item_name" value="Ladys Tail">
+        <input type="hidden" name="price" value="888">
+    </form>
+      <style>
+    button.delete-from-cart {
+color: white;
+padding: 10px 15px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+background-color: #dc3545;
+transition: background-color 0.3s ease;
+margin-top: 10px;
+}
+
+button.delete-from-cart:hover {
+background-color: #c82333;
+}
+
+      </style>
+  </div>
+  <div class='product-card'>
+      <img src='img/ww4.jpeg' alt='Jacket'>
+      <h2>Fairy Casual for Womens</h2>
+    </h2>
+      <p style="
+  animation: priceAnimation 2s ease-in-out infinite;
+  font-size: 24px;
+  font-weight: bold;
+  color: #00698f;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+">
+  Price: ₹ 2820
+</p>
+
+<style>
+  @keyframes priceAnimation {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+}
+</style>
+
+      <p  style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description:  "Movement": "Quartz Movement",
+        "Case Material": "Rose Gold Plated Stainless Steel",
+        "Strap Color": "Pink Leather Strap",
+        "Additional Features": "Chronograph and Gemstone Accents"
+        .</p>
+    
+      <form action="cart.php" method="POST">
+        <button type="submit" name="action" value="add" class="add-to-cart" data-price="2820">Add to Cart</button>
+        <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="2820">Delete</button>
+        <input type="hidden" name="item_name" value="Fairy Casual for Womens">
+        <input type="hidden" name="price" value="2820">
+    </form>
+      <style>
+    button.delete-from-cart {
+color: white;
+padding: 10px 15px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+background-color: #dc3545;
+transition: background-color 0.3s ease;
+margin-top: 10px;
+}
+
+button.delete-from-cart:hover {
+background-color: #c82333;
+}
+
+      </style>
+  </div>
+  
+</section>
+<br>
+<br>
+<br>
+<!-- <center>   <div class='checkout-toggle'>
+    <button id='toggle-checkout-btn'>Show Checkout</button>
+</div>
+
+<div class='checkout' id='checkout-section' style='display:none;'>
+    <h2>Total Amount: ₹<span id='total-price'>0</span></h2>
+    <button id='checkout-btn' href="checkout.html">Checkout</button>
+  
+
+</div></center>   -->
+        
+    </main>
+    <script src='script.js'></script>
+</body>
+<style>body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #8cea27;
+    color: white;
+    padding: 15px;
+}
+.cart {
+    font-size: 1.2em;
+}
+.products {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+}
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    max-width: 200px;
+    text-align: center;
+}
+.product-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+.product-card:hover {
+    transform: scale(1.05);
+}
+button.add-to-cart {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+button.add-to-cart:hover {
+    background-color: #218838;
+}
+.checkout {
+    text-align: center;
+    margin-top: 30px;
+}
+#checkout-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+#checkout-btn:hover {
+    background-color: #0056b3;
+}
+#toggle-checkout-btn {
+    background-color: #f39c12;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+#toggle-checkout-btn:hover {
+    background-color: #e67e22;
+}
+
+</style>
+<script>
+    let cartCount = 0;
+let totalPrice = 0;
+
+const cartCountElement = document.getElementById('cart-count');
+const totalPriceElement = document.getElementById('total-price');
+const addToCartButtons = document.querySelectorAll('.add-to-cart');
+const deleteFromCartButtons = document.querySelectorAll('.delete-from-cart');
+const checkoutSection = document.getElementById('checkout-section');
+const toggleCheckoutButton = document.getElementById('toggle-checkout-btn');
+const checkoutButton = document.getElementById('checkout-btn');
+
+// Add event listeners to 'Add to Cart' buttons
+addToCartButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const price = parseFloat(button.getAttribute('data-price'));
+        cartCount++;
+        totalPrice += price;
+        cartCountElement.textContent = cartCount;
+        totalPriceElement.textContent = totalPrice.toFixed(2);
+    });
+});
+// Add event listeners to 'Delete' buttons
+deleteFromCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const price = parseFloat(button.getAttribute('data-price'));
+                if (cartCount > 0) {
+                    cartCount--;
+                    totalPrice -= price;
+                    updateCart();
+                } else {
+                    alert('Cart is already empty!');
+                }
+            });
+        });
+
+// Toggle Checkout section visibility
+toggleCheckoutButton.addEventListener('click', () => {
+    if (checkoutSection.style.display === 'none') {
+        checkoutSection.style.display = 'block';
+        toggleCheckoutButton.textContent = 'Hide Checkout';
+    } else {
+        checkoutSection.style.display = 'none';
+        toggleCheckoutButton.textContent = 'Show Checkout';
+    }
+});
+// Function to update cart count and total price
+function updateCart() {
+            cartCountElement.textContent = cartCount;
+            totalPriceElement.textContent = totalPrice.toFixed(2);
+        }
+
+// Redirect to checkout page on 'Checkout' button click
+checkoutButton.addEventListener('click', () => {
+    if (cartCount === 0) {
+        alert('Your cart is empty. Please add items to your cart before proceeding to checkout.');
+    } else {
+        // Store the cart details in localStorage to use on the checkout page
+        localStorage.setItem('cartCount', cartCount);
+        localStorage.setItem('totalPrice', totalPrice.toFixed(2));
+
+        // Redirect to the checkout page
+        window.location.href = 'checkout.html';
+    }
+});
+
+</script>
+</html>

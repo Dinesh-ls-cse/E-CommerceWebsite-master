@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Contact Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    /* Custom CSS for the header color */
+    .header-color {
+      color: #8cea27; /* Apply the custom color */
+    }
+  </style>
+
+<br>
+    <div class="nav-bar" style="background-color: #8cea27;">
+      <a href="index.html">Home</a>
+      <a href="first.html">Accessories</a>
+      <a href="second.html">Clothing</a>
+      <a href="contact.html">Contact</a>
+  </div>
+  <style>
+       .nav-bar {
+        display: flex;
+        gap: 10px;
+    }
+    .nav-bar a {
+        color: white;
+        text-decoration: none;
+        padding: 15px;
+        border-radius: 10px;
+        transition: background 0.3s ease;
+    }
+    .nav-bar a:hover {
+        background: white;
+        color: #ff4d4d;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+  <div class="container mx-auto py-16 px-4">
+    <!-- Apply the custom color to the header -->
+    <h1 class="text-4xl font-bold text-center mb-8 header-color">Get in Touch with SHOPLANE</h1>
+<hr>
+ <br>
+<br>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold text-gray-700">Contact Information</h2>
+        <p class="text-gray-600">An e-commerce website allows businesses to sell products or services online, 
+          providing a seamless shopping experience with secure payment options.
+           It includes features like <mark>product catalogs, user accounts, order tracking, and Customer support (24/7).</mark>
+            A well-designed e-commerce site enhances convenience, boosts sales, and reaches a global audience.</p>
+        <div class="bg-white p-6 rounded-lg shadow-lg">
+          <p><strong>Email:</strong> buyhappy@ecommerce.com</p>
+          <p><strong>Phone:</strong> +91 9344998655</p>
+          <p><strong>Address:</strong> 12/199 West Steet, Online City, Trichy</p>
+        </div>
+      </div>
+
+      <div>
+      
+        <form action="contact.php" method="POST" class="bg-white p-6 rounded-lg shadow-lg">
+          <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="name">Name</label>
+            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+                   id="name" name="name" type="text" placeholder="Your Name" required>
+          </div>
+          <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="email">Email</label>
+            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+                   id="email" name="email" type="email" placeholder="Your Email" required>
+          </div>
+          <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="message">Message</label>
+            <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+                      id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+          </div>
+          <div class="flex items-center justify-between">
+            <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
+              Send Message
+            </button>
+          </div>
+        </form>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="container mx-auto mt-10">
+    <h2 class="text-2xl font-semibold text-gray-700">Find Us Here</h2>
+    <p class="text-gray-600 mb-4">You can also find us at our location on the map below:</p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.7347399983337!2d78.69326757480577!3d10.831600289320535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baaf58fedb53f57%3A0x2091ccda61774fd1!2sMarcello%20Tech%20Trichy%20Best%20Internship%20%7C%20Certified%20Courses%20Training%20%7C%20Final%20Year%20Project%20Guidance%20in%20Trichy!5e0!3m2!1sen!2sin!4v1740224131282!5m2!1sen!2sin" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</body>
+</html>

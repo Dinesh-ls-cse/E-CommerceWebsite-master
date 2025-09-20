@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Clothing Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #8cea27;
+            color: white;
+            padding: 15px;
+        }
+        .nav-bar {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        .nav-bar a:hover {
+            background: white;
+            color: #ff4d4d;
+        }
+        .cart {
+            font-size: 1.2em;
+        }
+        .products {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        .product-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            max-width: 200px;
+            text-align: center;
+            margin: 10px;
+        }
+        .product-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+        button.add-to-cart, button.delete-from-cart {
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+        button.add-to-cart {
+            background-color: #28a745;
+        }
+        button.add-to-cart:hover {
+            background-color: #218838;
+        }
+        button.delete-from-cart {
+            background-color: #dc3545;
+        }
+        button.delete-from-cart:hover {
+            background-color: #c82333;
+        }
+        .checkout {
+            text-align: center;
+            margin-top: 30px;
+        }
+        #checkout-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        #checkout-btn:hover {
+            background-color: #0056b3;
+        }
+        #toggle-checkout-btn {
+            background-color: #f39c12;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        #toggle-checkout-btn:hover {
+            background-color: #e67e22;
+        }
+        @keyframes priceAnimation {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><b>SHOP</b>LANE</h1>
+        <div class="nav-bar">
+            <a href="index.html">Home</a>
+            <a href="first.html">Accessories</a>
+            <a href="second.html">Clothing</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="cart">
+            <span id="cart-count">0</span> Items in Cart
+        </div>
+    </header>
+    <br><br><hr>
+    <center style="text-decoration: wavy; text-emphasis: none; text-emphasis-color: orange; font-weight: bold; font-size: 24px; color: #00698f; background: linear-gradient(to bottom, #f7f7f7, #e7e7e7); padding: 10px; border-radius: 10px;">FOR WOMEN SESSION</center>
+    <br><br><hr>
+    <main>
+        <section class="products">
+            <div class="product-card">
+                <img src="img/w1.jpg" alt="Shirt">
+                <h2>Aurora</h2>
+                <p style="animation: priceAnimation 2s ease-in-out infinite; font-size: 24px; font-weight: bold; color: #00698f; text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">Price: ₹9820</p>
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: Inspired by the dawn, this name evokes a sense of beauty and elegance.</p>
+                
+                <form action="cart.php" method="POST">
+                    <button type="submit" name="action" value="add" class="add-to-cart" data-price="9820">Add to Cart</button>
+                    <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="9820">Delete</button>
+                    <input type="hidden" name="item_name" value="Aurora">
+                    <input type="hidden" name="price" value="9820">
+                </form>
+            </div>
+            <div class="product-card">
+                <img src="img/w2.jpg" alt="Jeans">
+                <h2>Lumina</h2>
+                <p style="animation: priceAnimation 2s ease-in-out infinite; font-size: 24px; font-weight: bold; color: #00698f; text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">Price: ₹5520</p>
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: Derived from the Latin word for "light," this name suggests a bright and radiant dress.</p>
+    
+                <form action="cart.php" method="POST">
+                    <button type="submit" name="action" value="add" class="add-to-cart" data-price="5520">Add to Cart</button>
+                    <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="5520">Delete</button>
+                    <input type="hidden" name="item_name" value="Lumina">
+                    <input type="hidden" name="price" value="5520">
+                </form>
+            </div>
+            <div class="product-card">
+                <img src="img/w3.jpg" alt="Jacket">
+                <h2>Adora</h2>
+                <p style="animation: priceAnimation 2s ease-in-out infinite; font-size: 24px; font-weight: bold; color: #00698f; text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">Price: ₹2999</p>
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: A French name that means "God is my oath," this name adds a touch of sophistication and glamour.</p>
+                <form action="cart.php" method="POST">
+                    <button type="submit" name="action" value="add" class="add-to-cart" data-price="2999">Add to Cart</button>
+                    <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="2999">Delete</button>
+                    <input type="hidden" name="item_name" value="Adora">
+                    <input type="hidden" name="price" value="2999">
+                </form>
+            </div>
+        </section>
+        <br><br><hr>
+        <center style="text-decoration: wavy; text-emphasis: none; text-emphasis-color: orange; font-weight: bold; font-size: 24px; color: #00698f; background: linear-gradient(to bottom, #f7f7f7, #e7e7e7); padding: 10px; border-radius: 10px;">FOR MEN SESSION</center>
+        <br><br><hr>
+        <section class="products">
+            <div class="product-card">
+                <img src="img/m1.jpg" alt="Shirt">
+                <h2>Modern</h2>
+                <p style="animation: priceAnimation 2s ease-in-out infinite; font-size: 24px; font-weight: bold; color: #00698f; text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">Price: ₹2820</p>
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: A good piece of workwear puts in a shift if you want to assert your old-school masculine credentials.</p>
+        
+                <form action="cart.php" method="POST">
+                    <button type="submit" name="action" value="add" class="add-to-cart" data-price="2820">Add to Cart</button>
+                    <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="2820">Delete</button>
+                    <input type="hidden" name="item_name" value="Modern">
+                    <input type="hidden" name="price" value="2820">
+                </form>
+            </div>
+            <div class="product-card">
+                <img src="img/pant.jpg" alt="Jeans">
+                <h2>Denim Jeans</h2>
+                <p style="animation: priceAnimation 2s ease-in-out infinite; font-size: 24px; font-weight: bold; color: #00698f; text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">Price: ₹1820</p>
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: Comfortable and durable denim jeans.</p>
+        
+                <form action="cart.php" method="POST">
+                    <button type="submit" name="action" value="add" class="add-to-cart" data-price="1820">Add to Cart</button>
+                    <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="1820">Delete</button>
+                    <input type="hidden" name="item_name" value="Denim Jeans">
+                    <input type="hidden" name="price" value="1820">
+                </form>
+            </div>
+            <div class="product-card">
+                <img src="img/lj.jpg" alt="Jacket">
+                <h2>Leather Jacket</h2>
+                <p style="animation: priceAnimation 2s ease-in-out infinite; font-size: 24px; font-weight: bold; color: #00698f; text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">Price: ₹820</p>
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: A premium leather jacket for stylish looks.</p>
+               
+                <form action="cart.php" method="POST">
+                    <button type="submit" name="action" value="add" class="add-to-cart" data-price="820">Add to Cart</button>
+                    <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="820">Delete</button>
+                    <input type="hidden" name="item_name" value="Leather Jacket">
+                    <input type="hidden" name="price" value="820">
+                </form>
+            </div>
+            <div class="product-card">
+                <img src="img/coat.jpg" alt="Jacket">
+                <h2>Modern Coat</h2>
+                <p style="animation: priceAnimation 2s ease-in-out infinite; font-size: 24px; font-weight: bold; color: #00698f; text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">Price: ₹11820</p>
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: A Premium Cotton Coat for stylish looks and professional works.</p>
+                
+                <form action="cart.php" method="POST">
+                    <button type="submit" name="action" value="add" class="add-to-cart" data-price="11820">Add to Cart</button>
+                    <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="11820">Delete</button>
+                    <input type="hidden" name="item_name" value="Modern Coat">
+                    <input type="hidden" name="price" value="11820">
+                </form>
+            </div>
+        </section>
+        <br><br><hr>
+        <center style="text-decoration: wavy; text-emphasis: none; text-emphasis-color: orange; font-weight: bold; font-size: 24px; color: #00698f; background: linear-gradient(to bottom, #f7f7f7, #e7e7e7); padding: 10px; border-radius: 10px;">FOR KIDS SESSION</center>
+        <br><br><hr>
+        <section class="products">
+            <div class="product-card">
+                <img src="img/k1.jpg" alt="Shirt">
+                <h2>Princess Bloom</h2>
+                <p style="animation: priceAnimation 2s ease-in-out infinite; font-size: 24px; font-weight: bold; color: #00698f; text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">Price: ₹820</p>
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: Adorned with delicate floral patterns and sparkling sequins, this dress is perfect for little princesses.</p>
+                
+                <form action="cart.php" method="POST">
+                    <button type="submit" name="action" value="add" class="add-to-cart" data-price="820">Add to Cart</button>
+                    <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="820">Delete</button>
+                    <input type="hidden" name="item_name" value="Princess Bloom">
+                    <input type="hidden" name="price" value="820">
+                </form>
+            </div>
+            <div class="product-card">
+                <img src="img/k2.jpg" alt="Jeans">
+                <h2>Sunshine Smile</h2>
+                <p style="animation: priceAnimation 2s ease-in-out infinite; font-size: 24px; font-weight: bold; color: #00698f; text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">Price: ₹520</p>
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: Brighten up your little one's day with this vibrant yellow dress featuring a happy smiley face print.</p>
+                
+                <form action="cart.php" method="POST">
+                    <button type="submit" name="action" value="add" class="add-to-cart" data-price="520">Add to Cart</button>
+                    <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="520">Delete</button>
+                    <input type="hidden" name="item_name" value="Sunshine Smile">
+                    <input type="hidden" name="price" value="520">
+                </form>
+            </div>
+            <div class="product-card">
+                <img src="img/k3.jpg" alt="Jacket">
+                <h2>Mermaid's Tail</h2>
+                <p style="animation: priceAnimation 2s ease-in-out infinite; font-size: 24px; font-weight: bold; color: #00698f; text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">Price: ₹888</p>
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: Dive into the world of underwater adventure with this shimmering mermaid-scale dress.</p>
+               
+                <form action="cart.php" method="POST">
+                    <button type="submit" name="action" value="add" class="add-to-cart" data-price="888">Add to Cart</button>
+                    <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="888">Delete</button>
+                    <input type="hidden" name="item_name" value="Mermaids Tail">
+                    <input type="hidden" name="price" value="888">
+                </form>
+            </div>
+            <div class="product-card">
+                <img src="img/k4.jpg" alt="Jacket">
+                <h2>Fairy Tale Sparkle</h2>
+                <p style="animation: priceAnimation 2s ease-in-out infinite; font-size: 24px; font-weight: bold; color: #00698f; text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);">Price: ₹2820</p>
+                <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Description: Add a touch of magic to your child's wardrobe with this enchanting dress featuring glittering fairy tale-inspired designs.</p>
+                
+                <form action="cart.php" method="POST">
+                    <button type="submit" name="action" value="add" class="add-to-cart" data-price="2820">Add to Cart</button>
+                    <button type="submit" name="action" value="delete" class="delete-from-cart" data-price="2820">Delete</button>
+                    <input type="hidden" name="item_name" value="Fairy Tale Sparkle">
+                    <input type="hidden" name="price" value="2820">
+                </form>
+            </div>
+        </section>
+        <br><br><br>
+        <!-- <center>
+            <div class="checkout-toggle">
+                <button id="toggle-checkout-btn">Show Checkout</button>
+            </div>
+            <div class="checkout" id="checkout-section" style="display:none;">
+                <h2>Total Amount: ₹<span id="total-price">0</span></h2>
+                <button id="checkout-btn">Checkout</button>
+            </div>
+        </center> -->
+    </main>
+    <script>
+        let cartCount = 0;
+        let totalPrice = 0;
+
+        const cartCountElement = document.getElementById('cart-count');
+        const totalPriceElement = document.getElementById('total-price');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const deleteFromCartButtons = document.querySelectorAll('.delete-from-cart');
+        const checkoutSection = document.getElementById('checkout-section');
+        const toggleCheckoutButton = document.getElementById('toggle-checkout-btn');
+        const checkoutButton = document.getElementById('checkout-btn');
+
+        // Add event listeners to 'Add to Cart' buttons
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const price = parseFloat(button.getAttribute('data-price'));
+                cartCount++;
+                totalPrice += price;
+                updateCart();
+            });
+        });
+
+        // Add event listeners to 'Delete' buttons
+        deleteFromCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const price = parseFloat(button.getAttribute('data-price'));
+                if (cartCount > 0) {
+                    cartCount--;
+                    totalPrice -= price;
+                    updateCart();
+                } else {
+                    alert('Cart is already empty!');
+                }
+            });
+        });
+
+        // Function to update cart count and total price
+        function updateCart() {
+            cartCountElement.textContent = cartCount;
+            totalPriceElement.textContent = totalPrice.toFixed(2);
+        }
+
+        // Toggle Checkout section visibility
+        toggleCheckoutButton.addEventListener('click', () => {
+            if (checkoutSection.style.display === 'none') {
+                checkoutSection.style.display = 'block';
+                toggleCheckoutButton.textContent = 'Hide Checkout';
+            } else {
+                checkoutSection.style.display = 'none';
+                toggleCheckoutButton.textContent = 'Show Checkout';
+            }
+        });
+
+        // Redirect to checkout page on 'Checkout' button click
+        checkoutButton.addEventListener('click', () => {
+            if (cartCount === 0) {
+                alert('Your cart is empty. Please add items to your cart before proceeding to checkout.');
+            } else {
+                // Store the cart details in localStorage to use on the checkout page
+                localStorage.setItem('cartCount', cartCount);
+                localStorage.setItem('totalPrice', totalPrice.toFixed(2));
+
+                // Redirect to the checkout page
+                window.location.href = 'checkout.html';
+            }
+        });
+        </script>
+            </html>

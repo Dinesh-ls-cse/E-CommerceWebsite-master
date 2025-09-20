@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .checkout-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .checkout-container h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 12px 24px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-container">
+        <h1>Checkout</h1>
+
+        <!-- Product Details -->
+        <img id="productImage" src="" alt="Product Image">
+        <p><strong>Product Name:</strong> <span id="productName"></span></p>
+        <p><strong>Price:</strong> ₹<span id="productPrice"></span></p>
+
+        <!-- Checkout Form -->
+        <form action="process_checkout.php" method="POST">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="mobile">Mobile Number:</label>
+            <input type="text" id="mobile" name="mobile" maxlength="10" required>
+
+            <label for="address">Address:</label>
+            <textarea id="address" name="address" rows="4" required></textarea>
+
+            <label for="pincode">Pincode:</label>
+            <input type="text" id="pincode" name="pincode" maxlength="6" required>
+
+            <label for="district">District:</label>
+            <input type="text" id="district" name="district" required>
+
+            <label for="payment_option">Payment Option:</label>
+            <select id="payment_option" name="payment_option" required>
+                <option value="">Select Payment Option</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Net Banking">Net Banking</option>
+                <option value="UPI">UPI</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+
+            <!-- Hidden Fields to Pass Product Data -->
+            <input type="hidden" id="hiddenProductName" name="pname">
+            <input type="hidden" id="hiddenProductPrice" name="pprice">
+            <input type="hidden" id="hiddenProductImage" name="pimage">
+
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const productName = sessionStorage.getItem("productName");
+            const productPrice = sessionStorage.getItem("productPrice");
+            const productImage = sessionStorage.getItem("productImage");
+
+            document.getElementById("productName").textContent = productName;
+            document.getElementById("productPrice").textContent = productPrice;
+            document.getElementById("productImage").src = productImage;
+
+            // Set hidden fields for form submission
+            document.getElementById("hiddenProductName").value = productName;
+            document.getElementById("hiddenProductPrice").value = productPrice;
+            document.getElementById("hiddenProductImage").value = productImage;
+        };
+    </script>
+</body>
+</html>

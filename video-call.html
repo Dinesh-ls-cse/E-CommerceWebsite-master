@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Video Call</title>
+    <style>
+        /* General Body Styles */
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f0f0f5; 
+            margin: 0; 
+            padding: 20px; 
+            text-align: center; 
+            animation: fadeIn 1s ease-in-out; 
+        }
+
+        /* Page Title with Animation */
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #333;
+            animation: slideDown 1s ease-out;
+        }
+
+        /* Video Elements with Zoom and Shadow */
+        video {
+            width: 40%;
+            border: 3px solid #007bff;
+            border-radius: 10px;
+            margin: 20px;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: zoomIn 1s;
+        }
+
+        video:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 123, 255, 0.5);
+        }
+
+        /* Button Styles */
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: white;
+            background-color: #007bff;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Specific Hangup Button */
+        .hangup-btn {
+            background-color: #dc3545;
+        }
+
+        .hangup-btn:hover {
+            background-color: #c82333;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            0% { transform: translateY(-20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Live Product Video Call</h1>
+    
+    <div>
+        <button onclick="startCall()">Start Call</button>
+        <button onclick="joinCall()">Join Call</button>
+        <button class="hangup-btn" onclick="hangUp()">Hang Up</button>
+    </div>
+    
+    <div>
+        <video id="localVideo" autoplay playsinline muted></video>
+        <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+
+    <script>
+        let localStream;
+        let peerConnection;
+        const config = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+
+        async function startCall() {
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                document.getElementById("localVideo").srcObject = localStream;
+            
+                peerConnection = new RTCPeerConnection(config);
+                localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+            
+                peerConnection.ontrack = event => {
+                    document.getElementById("remoteVideo").srcObject = event.streams[0];
+                };
+            
+                peerConnection.onicecandidate = event => {
+                    if (event.candidate) {
+                        fetch("save_ice.php", { 
+                            method: "POST", 
+                            body: new URLSearchParams({ ice: JSON.stringify(event.candidate) }) 
+                        });
+                    }
+                };
+            
+                const offer = await peerConnection.createOffer();
+                await peerConnection.setLocalDescription(offer);
+            
+                await fetch("save_offer.php", {
+                    method: "POST",
+                    body: new URLSearchParams({ offer: JSON.stringify(offer) })
+                });
+            
+                checkForAnswer();
+            } catch (error) {
+                alert("Unable to access camera or microphone.");
+            }
+        }
+
+        async function joinCall() {
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                document.getElementById("localVideo").srcObject = localStream;
+            
+                peerConnection = new RTCPeerConnection(config);
+                localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+            
+                peerConnection.ontrack = event => {
+                    document.getElementById("remoteVideo").srcObject = event.streams[0];
+                };
+            
+                peerConnection.onicecandidate = event => {
+                    if (event.candidate) {
+                        fetch("save_ice.php", {
+                            method: "POST",
+                            body: new URLSearchParams({ ice: JSON.stringify(event.candidate) })
+                        });
+                    }
+                };
+            
+                const offerResponse = await fetch("get_offer.php");
+                const offerData = await offerResponse.json();
+            
+                if (offerData && offerData.offer) {
+                    await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(offerData.offer)));
+                    const answer = await peerConnection.createAnswer();
+                    await peerConnection.setLocalDescription(answer);
+                
+                    await fetch("save_answer.php", {
+                        method: "POST",
+                        body: new URLSearchParams({ answer: JSON.stringify(answer) })
+                    });
+                }
+            } catch (error) {
+                alert("Unable to access camera or microphone.");
+            }
+        }
+
+        async function checkForAnswer() {
+            setTimeout(async () => {
+                try {
+                    const answerResponse = await fetch("get_answer.php");
+                    const answerData = await answerResponse.json();
+                
+                    if (answerData && answerData.answer) {
+                        await peerConnection.setRemoteDescription(new RTCSessionDescription(JSON.parse(answerData.answer)));
+                    } else {
+                        checkForAnswer();
+                    }
+                } catch (error) {
+                    alert("Error fetching answer.");
+                }
+            }, 3000);
+        }
+
+        function hangUp() {
+            if (peerConnection) {
+                peerConnection.close();
+                peerConnection = null;
+            }
+            document.getElementById("localVideo").srcObject = null;
+            document.getElementById("remoteVideo").srcObject = null;
+        }
+    </script>
+</body>
+</html>
